@@ -85,7 +85,7 @@
     padding: 1px 5px; border-radius: 999px; min-width: 15px; text-align: center;
   }
 
-  /* ===== SEARCH (CLEAN, NO DARK BOXES) ===== */
+  /* ===== SEARCH ===== */
   .search-overlay {
     position: fixed; inset: 0; z-index: 200;
     background: rgba(11, 31, 42, 0.45);
@@ -156,7 +156,7 @@
   .view { display: none; }
   .view.active { display: block; }
 
-  /* ===== HERO (APU warm yellow strip) ===== */
+  /* ===== HERO ===== */
   .hero {
     background:
       linear-gradient(90deg, rgba(245,179,1,0.14) 0%, rgba(245,179,1,0.04) 45%, transparent 75%),
@@ -220,7 +220,7 @@
   }
   .sec-head span { font-size: 0.76rem; color: var(--muted); font-family: var(--mono); }
 
-  /* ===== SESSION LIST (clean rows, APU-like) ===== */
+  /* ===== SESSION LIST ===== */
   .session-list {
     display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;
   }
@@ -276,7 +276,6 @@
     border: 1px solid transparent;
   }
   .tag.done { background: #e6f5f1; color: var(--teal-dark); border-color: #bfe6dc; }
-  .tag.soon { background: #fef3d6; color: #8a5a00; border-color: #f3d99a; }
 
   /* ===== DETAIL VIEW ===== */
   .detail-top {
@@ -363,35 +362,6 @@
     background: var(--saffron); color: var(--navy); border-color: var(--saffron);
   }
   .btn.primary:hover { background: var(--saffron-dark); border-color: var(--saffron-dark); color: var(--navy); }
-
-  /* ===== INSTRUCTOR / CREDIT ===== */
-  .person {
-    display: flex; align-items: center; gap: 18px;
-    background: var(--white); border: 1px solid var(--line);
-    border-radius: 8px; padding: 20px 22px;
-  }
-  .avatar {
-    width: 54px; height: 54px; border-radius: 50%;
-    background: var(--navy); color: var(--saffron);
-    display: flex; align-items: center; justify-content: center;
-    font-weight: 700; font-size: 1.05rem; flex-shrink: 0;
-    border: 2px solid var(--saffron);
-  }
-  .person h4 { font-size: 0.96rem; font-weight: 700; color: var(--navy); margin-bottom: 3px; }
-  .person p { font-size: 0.84rem; color: var(--muted); margin: 0; }
-
-  .credit-box {
-    background: var(--navy); color: #e7edf2;
-    border-radius: 8px; padding: 26px 28px;
-    border-left: 5px solid var(--saffron);
-  }
-  .credit-box h3 {
-    color: #fff; font-size: 1rem; font-weight: 700;
-    margin-bottom: 10px; display: flex; align-items: center; gap: 9px;
-  }
-  .credit-box h3 svg { color: var(--saffron); }
-  .credit-box p { font-size: 0.9rem; color: #c7d2db; margin: 0; line-height: 1.65; }
-  .credit-box strong { color: #fff; }
 
   /* ===== FOOTER ===== */
   footer {
@@ -487,7 +457,6 @@
       <button onclick="goHome()">Home</button>
       <button onclick="goHome(); setTimeout(()=>document.getElementById('sessions').scrollIntoView({behavior:'smooth'}),60)">Sessions</button>
       <button onclick="goHome(); setTimeout(()=>document.getElementById('problemsets').scrollIntoView({behavior:'smooth'}),60)">Problem Sets</button>
-      <button onclick="goHome(); setTimeout(()=>document.getElementById('instructor').scrollIntoView({behavior:'smooth'}),60)">Instructor</button>
     </div>
     <div class="top-actions">
       <button class="icon-btn" onclick="openSearch()" aria-label="Search">
@@ -495,7 +464,7 @@
       </button>
       <button class="icon-btn" onclick="openModal()" aria-label="Announcements">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
-        <span class="dot">3</span>
+        <span class="dot">2</span>
       </button>
     </div>
   </div>
@@ -541,7 +510,7 @@
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
         Series Complete
       </div>
-      <div class="cs-right">All 7 sessions and Problem Set 1 are done. Problem Set 2 is coming very soon.</div>
+      <div class="cs-right">All 7 sessions and Problem Set 1 are done.</div>
     </div>
 
     <!-- SESSIONS -->
@@ -554,10 +523,10 @@
     </section>
 
     <!-- PROBLEM SETS -->
-    <section class="block" id="problemsets">
+    <section class="block" id="problemsets" style="padding-bottom:56px;">
       <div class="sec-head">
         <h2>Problem Sets</h2>
-        <span>02 sets</span>
+        <span>01 set</span>
       </div>
       <div class="session-list">
         <button class="session-row" onclick="openDetail('ps1')">
@@ -568,50 +537,6 @@
           </div>
           <svg class="sr-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
         </button>
-
-        <div class="session-row" style="cursor:default; opacity:0.72;">
-          <div class="session-num">P2</div>
-          <div class="sr-body">
-            <div class="sr-name">Problem Set 2 <span class="tag soon">Soon</span></div>
-            <div class="sr-sub">Coming Very Soon — Updated Very Soon</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- INSTRUCTOR -->
-    <section class="block" id="instructor">
-      <div class="sec-head">
-        <h2>Instructor</h2>
-        <span>Coordinator</span>
-      </div>
-      <div class="person">
-        <div class="avatar">RB</div>
-        <div>
-          <h4>Ramesh Beniwal</h4>
-          <p>Coordinator, Quant Society Club · Instructor, Python Sessions · Department of Economics, Azim Premji University, Bhopal</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- CREDIT -->
-    <section class="block" id="credits" style="padding-bottom:56px;">
-      <div class="sec-head">
-        <h2>About This Series</h2>
-        <span>Credits</span>
-      </div>
-      <div class="credit-box">
-        <h3>
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-          Materials &amp; Credits
-        </h3>
-        <p>
-          All materials in this Python Series — notebooks, datasets, problem sets, and solutions —
-          were created by <strong>Ramesh Beniwal</strong>, Instructor and Coordinator,
-          under the <strong>Quant Society Club</strong> at
-          <strong>Azim Premji University, Bhopal</strong>.
-          The series ran from August to December 2026 and is now complete.
-        </p>
       </div>
     </section>
   </div>
@@ -639,7 +564,7 @@
 <footer>
   <div class="foot-inner">
     <p>Quant Society — Python Series (Completed)</p>
-    <p>Materials by <a href="https://github.com/R-code11" target="_blank" rel="noopener">Ramesh Beniwal</a> · Azim Premji University, Bhopal</p>
+    <p>Materials by <a href="https://github.com/R-code11" target="_blank" rel="noopener">Ramesh Beniwal</a> · Quant Society Club · Azim Premji University, Bhopal</p>
   </div>
 </footer>
 
@@ -657,17 +582,12 @@
       <div class="announce success">
         <span class="at">Series Complete</span>
         <div class="atitle">Python Series 2026 — All Sessions Done</div>
-        All 7 sessions and Problem Set 1 are now available. Problem Set 2 is coming very soon. Materials were created by Ramesh Beniwal under the Quant Society Club, Azim Premji University, Bhopal.
+        All 7 sessions and Problem Set 1 are now available. Materials were created by Ramesh Beniwal under the Quant Society Club, Azim Premji University, Bhopal.
       </div>
       <div class="announce info">
         <span class="at">Session 03 · Data Update</span>
         <div class="atitle">Updated Data Exercise (Oct 15)</div>
         From now onwards, please use the new data file added to the Session 3 folder for all exercises. Download it and bring it to the session.
-      </div>
-      <div class="announce info">
-        <span class="at">Reminder</span>
-        <div class="atitle">Problem Set 1 Solutions Available</div>
-        Worked solutions with detailed reasoning for Problem Set 1 are available. Click "Problem Set 1" on the home page.
       </div>
     </div>
   </div>
@@ -895,8 +815,7 @@ function openDetail(id) {
 const SEARCH_INDEX = [
   {type:'Page', title:'Home', meta:'Main dashboard', page:'home', keywords:'home dashboard main index quant society python series'},
   ...SESSIONS.map(s => ({type:'Session', title:s.name, meta:'Session '+s.num+' · '+s.sub, id:s.id, keywords:(s.name+' '+s.sub+' '+s.topics.join(' ')).toLowerCase()})),
-  {type:'Problem Set', title:'Problem Set 1', meta:'Questions + Solutions', id:'ps1', keywords:'problem set 1 solutions pdf questions practice session 1'},
-  {type:'Upcoming', title:'Problem Set 2', meta:'Coming very soon', keywords:'problem set 2 upcoming soon'}
+  {type:'Problem Set', title:'Problem Set 1', meta:'Questions + Solutions', id:'ps1', keywords:'problem set 1 solutions pdf questions practice session 1'}
 ];
 
 const overlay = document.getElementById('searchOverlay');

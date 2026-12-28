@@ -3,14 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Python Series 2026 | Quant Society — Azim Premji University, Bhopal</title>
+<title>Python Series 2026 — by Ramesh Beniwal</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
   :root {
     --navy: #0b1f2a;
-    --navy-2: #123240;
     --saffron: #f5b301;
     --saffron-dark: #d99a00;
     --teal: #0e8f7e;
@@ -162,7 +161,7 @@
       linear-gradient(90deg, rgba(245,179,1,0.14) 0%, rgba(245,179,1,0.04) 45%, transparent 75%),
       var(--cream);
     border-bottom: 1px solid var(--line);
-    padding: 56px 0 44px;
+    padding: 52px 0 40px;
   }
   .hero .eyebrow {
     display: inline-flex; align-items: center; gap: 8px;
@@ -179,15 +178,42 @@
   }
   .hero h1 em { font-style: normal; color: var(--teal-dark); }
   .hero p.lead {
-    max-width: 620px; color: var(--text-soft); font-size: 1.02rem; margin-bottom: 16px;
+    max-width: 640px; color: var(--text-soft); font-size: 1.02rem; margin-bottom: 18px;
   }
-  .hero .affil {
-    display: inline-flex; align-items: center; gap: 7px;
-    font-size: 0.84rem; color: var(--text-soft);
-    padding: 6px 12px; background: var(--white);
-    border: 1px solid var(--line); border-radius: 6px;
+
+  /* ---- ABOUT SERIES INFO BOX ---- */
+  .series-info {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--saffron);
+    border-radius: 8px;
+    max-width: 720px;
+    overflow: hidden;
   }
-  .hero .affil strong { color: var(--navy); font-weight: 600; }
+  .series-info .si-row {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.86rem;
+  }
+  .series-info .si-row:nth-child(odd) { border-right: 1px solid var(--line); }
+  .series-info .si-row:last-child,
+  .series-info .si-row:nth-last-child(2) { border-bottom: none; }
+  .series-info .si-row svg {
+    color: var(--saffron-dark); flex-shrink: 0; margin-top: 3px;
+  }
+  .series-info .si-label {
+    font-family: var(--mono); font-size: 0.64rem; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--muted); display: block; margin-bottom: 1px;
+  }
+  .series-info .si-val {
+    font-size: 0.9rem; font-weight: 600; color: var(--navy);
+  }
+  .series-info .si-val span { font-weight: 400; color: var(--text-soft); }
 
   /* ===== COMPLETE STRIP ===== */
   .complete-strip {
@@ -197,7 +223,7 @@
     color: #fff;
     border-radius: 8px;
     padding: 16px 22px;
-    margin: 28px 0 8px;
+    margin: 24px 0 8px;
     border-left: 5px solid var(--saffron);
   }
   .complete-strip .cs-left {
@@ -431,6 +457,10 @@
     .top-links { display: none; }
     .session-list { grid-template-columns: 1fr; }
     .card ul.topics { grid-template-columns: 1fr; }
+    .series-info { grid-template-columns: 1fr; }
+    .series-info .si-row:nth-child(odd) { border-right: none; }
+    .series-info .si-row:not(:last-child) { border-bottom: 1px solid var(--line); }
+    .series-info .si-row:nth-last-child(2) { border-bottom: 1px solid var(--line); }
   }
   @media (max-width: 600px) {
     .hero { padding: 36px 0 28px; }
@@ -450,13 +480,13 @@
 <div class="topbar">
   <div class="topbar-inner">
     <div class="brand" onclick="goHome()">
-      <div class="brand-mark">QS</div>
-      <span class="brand-name">Quant Society</span>
+      <div class="brand-mark">RB</div>
+      <span class="brand-name">Ramesh Beniwal</span>
     </div>
     <div class="top-links">
       <button onclick="goHome()">Home</button>
       <button onclick="goHome(); setTimeout(()=>document.getElementById('sessions').scrollIntoView({behavior:'smooth'}),60)">Sessions</button>
-      <button onclick="goHome(); setTimeout(()=>document.getElementById('problemsets').scrollIntoView({behavior:'smooth'}),60)">Problem Sets</button>
+      <button onclick="goHome(); setTimeout(()=>document.getElementById('problemsets').scrollIntoView({behavior:'smooth'}),60)">Problem Set</button>
     </div>
     <div class="top-actions">
       <button class="icon-btn" onclick="openSearch()" aria-label="Search">
@@ -475,7 +505,7 @@
   <div class="search-panel" onclick="event.stopPropagation()">
     <div class="search-top">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      <input type="text" id="searchInput" placeholder="Search sessions, topics, problem sets..." autocomplete="off" oninput="onSearchInput(event)" onkeydown="onSearchKey(event)">
+      <input type="text" id="searchInput" placeholder="Search sessions, topics, problem set..." autocomplete="off" oninput="onSearchInput(event)" onkeydown="onSearchKey(event)">
       <button class="search-esc" onclick="closeSearch()">Esc</button>
     </div>
     <div class="search-list" id="searchList"></div>
@@ -491,15 +521,43 @@
 
   <header class="hero">
     <div class="wrap">
-      <div class="eyebrow">Quant Society Club</div>
+      <div class="eyebrow">Instructor · Ramesh Beniwal</div>
       <h1>Python Series 2026<br><em>August — December</em></h1>
       <p class="lead">
         A structured series introducing Python programming and quantitative
         analysis to students of all disciplines. The series is now complete.
       </p>
-      <div class="affil">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-        <strong>Azim Premji University</strong>, Bhopal
+
+      <!-- ABOUT THIS SERIES INFO BOX -->
+      <div class="series-info">
+        <div class="si-row">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <div>
+            <span class="si-label">Instructor</span>
+            <span class="si-val">Ramesh Beniwal <span>· Coordinator, Quant Society Club</span></span>
+          </div>
+        </div>
+        <div class="si-row">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <div>
+            <span class="si-label">Taught at</span>
+            <span class="si-val">Azim Premji University, Bhopal</span>
+          </div>
+        </div>
+        <div class="si-row">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <div>
+            <span class="si-label">Under</span>
+            <span class="si-val">Quant Society Club <span> 
+          </div>
+        </div>
+        <div class="si-row">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <div>
+            <span class="si-label">Duration</span>
+            <span class="si-val">August - December 2026 <span>· Sessions 4–6 PM (Friday)</span></span>
+          </div>
+        </div>
       </div>
     </div>
   </header>
@@ -510,7 +568,7 @@
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
         Series Complete
       </div>
-      <div class="cs-right">All 7 sessions and Problem Set 1 are done.</div>
+      <div class="cs-right">All 7 sessions are done. </div>
     </div>
 
     <!-- SESSIONS -->
@@ -522,10 +580,10 @@
       <div class="session-list" id="sessionList"></div>
     </section>
 
-    <!-- PROBLEM SETS -->
+    <!-- PROBLEM SET -->
     <section class="block" id="problemsets" style="padding-bottom:56px;">
       <div class="sec-head">
-        <h2>Problem Sets</h2>
+        <h2>Problem Set</h2>
         <span>01 set</span>
       </div>
       <div class="session-list">
@@ -563,8 +621,8 @@
 <!-- ===== FOOTER ===== -->
 <footer>
   <div class="foot-inner">
-    <p>Quant Society — Python Series (Completed)</p>
-    <p>Materials by <a href="https://github.com/R-code11" target="_blank" rel="noopener">Ramesh Beniwal</a> · Quant Society Club · Azim Premji University, Bhopal</p>
+    <p>Python Series 2026 — by Ramesh Beniwal</p>
+    <p>Taught at Azim Premji University, Bhopal · Quant Society Club · All materials by <a href="https://github.com/R-code11" target="_blank" rel="noopener">Ramesh Beniwal</a></p>
   </div>
 </footer>
 
@@ -582,7 +640,7 @@
       <div class="announce success">
         <span class="at">Series Complete</span>
         <div class="atitle">Python Series 2026 — All Sessions Done</div>
-        All 7 sessions and Problem Set 1 are now available. Materials were created by Ramesh Beniwal under the Quant Society Club, Azim Premji University, Bhopal.
+        All 7 sessions and Problem Set 1 are now available. Taught by Ramesh Beniwal at Azim Premji University, Bhopal under the Quant Society Club.
       </div>
       <div class="announce info">
         <span class="at">Session 03 · Data Update</span>
@@ -813,7 +871,7 @@ function openDetail(id) {
 
 /* ============ SEARCH ============ */
 const SEARCH_INDEX = [
-  {type:'Page', title:'Home', meta:'Main dashboard', page:'home', keywords:'home dashboard main index quant society python series'},
+  {type:'Page', title:'Home', meta:'Main dashboard', page:'home', keywords:'home dashboard main index python series'},
   ...SESSIONS.map(s => ({type:'Session', title:s.name, meta:'Session '+s.num+' · '+s.sub, id:s.id, keywords:(s.name+' '+s.sub+' '+s.topics.join(' ')).toLowerCase()})),
   {type:'Problem Set', title:'Problem Set 1', meta:'Questions + Solutions', id:'ps1', keywords:'problem set 1 solutions pdf questions practice session 1'}
 ];
